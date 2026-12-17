@@ -1,0 +1,67 @@
+
+from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib import messages
+from .models import Product
+from decimal import Decimal
+
+
+def home(request):
+    products = Product.objects.all().order_by('-created_at')
+    return render(request, 'home.html', {'products': products})
+
+
+def add_to_cart(request, product_id):
+    if request.method == 'POST':
+        product = get_object_or_404(Product, id=product_id)
+
+        if product.stock <= 0:
+            messages.error(request, "Product is out of stock.")
+            return redirect('home')
+
+        cart = request.session.get('cart', {})
+        product_id = str(product.id)
+
+        current_quantity = cart.get(product_id, 0)
+
+        if current_quantity < product.stock:
+            cart[product_id] = current_quantity + 1
+            request.session['cart'] = cart
+            messages.success(request, "Product added to cart!")
+        else:
+            messages.error(request, "Available stock limit reached.")
+
+    return redirect('cart')
+
+
+def cart(request):
+    cart_data = request.session.get('cart', {})
+    products = Product.objects.filter(id__in=cart_data.keys())
+
+    cart_items = []
+    total = Decimal('0.00')
+
+    for product in products:
+        quantity = cart_data.get(str(product.id), 0)
+        subtotal = product.price * quantity
+
+        cart_items.append({
+            'product': product,
+            'quantity': quantity,
+            'subtotal': subtotal,
+        })
+
+        total += subtotal
+
+    return render(request, 'cart.html', {
+        'cart_items': cart_items,
+        'total': total,
+    })
+
+
+def remove_from_cart(request, product_id):
+    if request.method == 'POST':
+        cart_data = request.session.get('cart', {})
+        cart_data.pop(str(product_id), None)
+        request.session['cart'] = cart_data
+
+    return redirect('cart')

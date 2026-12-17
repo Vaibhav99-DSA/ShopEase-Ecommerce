@@ -1,0 +1,370 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}ShopEase | Modern Online Shopping{% endblock %}
+
+{% block nav_search %}
+<div class="search-box" id="searchBox">
+    <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m20 20-3.5-3.5" stroke-linecap="round"/>
+    </svg>
+    <input type="text" id="searchInput" placeholder="Search headphones, shoes, lamps..." autocomplete="off">
+    <button type="button" id="clearSearchBtn" class="clear-search" hidden aria-label="Clear search">×</button>
+    <div class="search-dropdown" id="searchDropdown" hidden></div>
+</div>
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-badge">
+            <span class="pulse-dot"></span>
+            NEW SEASON COLLECTION 2026
+        </span>
+        <h1>Curated Essentials.<br><span>Elevated Everyday.</span></h1>
+        <p class="hero-description">
+            Discover thoughtfully crafted electronics, contemporary fashion, and minimalist home living pieces—all with fast doorstep delivery.
+        </p>
+
+        <div class="hero-cta-group">
+            <a href="#products" class="btn-primary">
+                Explore Collection
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+            <a href="#categories" class="btn-secondary">Browse Categories</a>
+        </div>
+
+        <div class="hero-stats">
+            <div class="stat-item">
+                <strong>{{ products|length }}+</strong>
+                <span>Curated Products</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <strong>4.9 ★</strong>
+                <span>Customer Rating</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <strong>24h</strong>
+                <span>Fast Dispatch</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-showcase hero-editorial">
+        <div class="editorial-panel editorial-main">
+            <img src="{% static 'images/hero-main.jpg' %}" alt="Featured Editorial Collection">
+        </div>
+    </div>
+</section>
+
+<section class="trust-strip" id="trust-strip">
+    <div class="trust-item">
+        <div class="trust-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7v-6z" stroke-linejoin="round"/>
+                <circle cx="7.5" cy="17.5" r="1.5"/>
+                <circle cx="17.5" cy="17.5" r="1.5"/>
+            </svg>
+        </div>
+        <div>
+            <h4>Free Express Shipping</h4>
+            <p>On all orders above ₹999</p>
+        </div>
+    </div>
+    <div class="trust-item">
+        <div class="trust-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3Z" stroke-linejoin="round"/>
+                <path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+        <div>
+            <h4>Secure Payments</h4>
+            <p>100% protected checkout</p>
+        </div>
+    </div>
+    <div class="trust-item">
+        <div class="trust-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M3 3v5h5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+        <div>
+            <h4>7-Day Easy Returns</h4>
+            <p>Hassle-free replacement</p>
+        </div>
+    </div>
+    <div class="trust-item">
+        <div class="trust-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 12a8 8 0 0 1 16 0v5a2 2 0 0 1-2 2h-2v-6h4M4 12v5a2 2 0 0 0 2 2h2v-6H4" stroke-linejoin="round"/>
+            </svg>
+        </div>
+        <div>
+            <h4>Dedicated Support</h4>
+            <p>Friendly help 7 days a week</p>
+        </div>
+    </div>
+</section>
+
+<section class="categories" id="categories">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">EXPLORE DEPARTMENTS</p>
+            <h2>Shop by Category</h2>
+        </div>
+        <button type="button" class="reset-filter-link" data-category="">View All Categories →</button>
+    </div>
+
+    <div class="category-grid">
+        <a href="#products" class="category-card" data-category="electronics">
+            <div class="category-icon-wrap">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M4 13a8 8 0 0 1 16 0v5a2 2 0 0 1-2 2h-1.5v-6H20M4 13v5a2 2 0 0 0 2 2h1.5v-6H4" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h3>Electronics &amp; Gadgets</h3>
+            <p>Phones, Laptops &amp; Audio</p>
+        </a>
+
+        <a href="#products" class="category-card" data-category="fashion">
+            <div class="category-icon-wrap">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M8 4h8l3 4-3 2v10H8V10L5 8l3-4Z" stroke-linejoin="round"/>
+                    <path d="M10 4a2 2 0 0 0 4 0" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <h3>Fashion &amp; Clothing</h3>
+            <p>Shirts, Hoodies &amp; Ethnic</p>
+        </a>
+
+        <a href="#products" class="category-card" data-category="accessories">
+            <div class="category-icon-wrap">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="5" y="7" width="14" height="13" rx="3"/>
+                    <path d="M9 7V5a3 3 0 0 1 6 0v2" stroke-linecap="round"/>
+                    <path d="M5 12h14" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <h3>Footwear &amp; Accessories</h3>
+            <p>Sneakers, Watches &amp; Belts</p>
+        </a>
+
+        <a href="#products" class="category-card" data-category="home">
+            <div class="category-icon-wrap">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h3>Home &amp; Kitchen</h3>
+            <p>Appliances, Cookware &amp; Decor</p>
+        </a>
+
+        <a href="#products" class="category-card" data-category="beauty">
+            <div class="category-icon-wrap">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 3l2.4 5.2L20 9.1l-4 3.9.9 5.6L12 16l-4.9 2.6.9-5.6-4-3.9 5.6-.9L12 3Z" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h3>Beauty &amp; Personal Care</h3>
+            <p>Skincare, Grooming &amp; Scents</p>
+        </a>
+
+        <a href="#products" class="category-card" data-category="sports">
+            <div class="category-icon-wrap">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 3a14 14 0 0 1 0 18M3 12h18" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <h3>Sports &amp; Fitness</h3>
+            <p>Gym Gear, Yoga &amp; Outdoor</p>
+        </a>
+
+        <a href="#products" class="category-card" data-category="office">
+            <div class="category-icon-wrap">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5v-13Z" stroke-linejoin="round"/>
+                    <path d="M8 7h8M8 11h6" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <h3>Books &amp; Office</h3>
+            <p>Stationery, Desks &amp; Bags</p>
+        </a>
+
+        <a href="#products" class="category-card" data-category="lifestyle">
+            <div class="category-icon-wrap">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="4" y="8" width="16" height="12" rx="3"/>
+                    <path d="M9 8V6a3 3 0 0 1 6 0v2M9 14h6" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <h3>Toys &amp; Lifestyle</h3>
+            <p>Games, Travel &amp; Planters</p>
+        </a>
+    </div>
+</section>
+
+<section class="products-section" id="products">
+    <div class="section-heading products-header">
+        <div>
+            <p class="eyebrow">HANDPICKED FOR YOU</p>
+            <h2>Popular Products</h2>
+        </div>
+
+        <div class="products-controls">
+            <div class="filter-pills" role="tablist" aria-label="Filter by category">
+                <button type="button" class="filter-pill active" data-category="">All</button>
+                <button type="button" class="filter-pill" data-category="electronics">Electronics</button>
+                <button type="button" class="filter-pill" data-category="fashion">Fashion</button>
+                <button type="button" class="filter-pill" data-category="accessories">Footwear &amp; Accessories</button>
+                <button type="button" class="filter-pill" data-category="home">Home &amp; Kitchen</button>
+                <button type="button" class="filter-pill" data-category="beauty">Beauty</button>
+                <button type="button" class="filter-pill" data-category="sports">Sports</button>
+                <button type="button" class="filter-pill" data-category="office">Books &amp; Office</button>
+                <button type="button" class="filter-pill" data-category="lifestyle">Toys &amp; Lifestyle</button>
+            </div>
+
+            <div class="sort-wrap">
+                <select id="sortSelect" aria-label="Sort products">
+                    <option value="featured">Sort: Featured</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="name-asc">Name: A to Z</option>
+                </select>
+                <span class="product-count" id="visibleCount">{{ products|length }} items</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+        {% for product in products %}
+        <article class="product-card"
+                 data-id="{{ product.id }}"
+                 data-name="{{ product.name|lower }}"
+                 data-title="{{ product.name }}"
+                 data-category="{{ product.category }}"
+                 data-category-label="{{ product.get_category_display }}"
+                 data-price="{{ product.price }}"
+                 data-stock="{{ product.stock }}"
+                 data-description="{{ product.description|escapejs }}"
+                 data-image="{% if product.image %}{{ product.image.url }}{% endif %}"
+                 data-add-url="{% url 'add_to_cart' product.id %}">
+
+            <div class="product-image">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
+                {% else %}
+                    <div class="image-placeholder">📦</div>
+                {% endif %}
+
+                <span class="stock-label {% if product.stock == 0 %}out{% elif product.stock <= 12 %}low{% endif %}">
+                    {% if product.stock == 0 %}Out of Stock{% elif product.stock <= 12 %}Low Stock{% else %}In Stock{% endif %}
+                </span>
+
+                <button type="button" class="wishlist-btn" data-wishlist-id="{{ product.id }}" aria-label="Save {{ product.name }} to wishlist" title="Save to wishlist">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 20.5s-7-4.5-9-9a5.2 5.2 0 0 1 9-5 5.2 5.2 0 0 1 9 5c-2 4.5-9 9-9 9Z" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+
+                <button type="button" class="quick-view-btn">Quick View</button>
+            </div>
+
+            <div class="product-info">
+                <div class="product-meta-row">
+                    <span class="product-category">{{ product.get_category_display }}</span>
+                    <span class="product-rating">★ 4.8</span>
+                </div>
+
+                <h3 class="product-title-trigger">{{ product.name }}</h3>
+                <p class="product-desc">{{ product.description|truncatewords:9 }}</p>
+
+                <div class="product-bottom">
+                    <div class="price-block">
+                        <strong>₹{{ product.price }}</strong>
+                    </div>
+
+                    <form method="POST" action="{% url 'add_to_cart' product.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="add-btn" {% if product.stock == 0 %}disabled{% endif %}>
+                            {% if product.stock > 0 %}
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                                <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
+                            </svg>
+                            Add
+                            {% else %}
+                            Unavailable
+                            {% endif %}
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </article>
+        {% empty %}
+        <div class="empty-products">
+            <p>No products available yet.</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div id="noResults" class="no-results" hidden>
+        <div class="no-results-icon">🔍</div>
+        <h3>No matching products found</h3>
+        <p>Try clearing your search or switching to another category.</p>
+        <button type="button" class="btn-secondary" id="resetAllFiltersBtn">Reset Filters</button>
+    </div>
+</section>
+
+<section class="promo-banner" id="featured-banner">
+    <div class="promo-content">
+        <span class="promo-tag">LIMITED TIME OFFER</span>
+        <h2>Upgrade Your Everyday Setup</h2>
+        <p>Enjoy free express shipping on orders over ₹999 across Electronics, Fashion, Accessories, and Home Living.</p>
+        <a href="#products" class="btn-primary">Shop Best Sellers →</a>
+    </div>
+    <div class="promo-visual">
+        <div class="promo-stat-card">
+            <span>20+</span>
+            <small>Quality Checked Items</small>
+        </div>
+        <div class="promo-stat-card accent">
+            <span>100%</span>
+            <small>Secure Shopping</small>
+        </div>
+    </div>
+</section>
+
+<!-- Quick View Modal -->
+<div class="modal-backdrop" id="quickViewModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+    <div class="modal-card">
+        <button type="button" class="modal-close" id="closeQuickView" aria-label="Close modal">×</button>
+        <div class="modal-body">
+            <div class="modal-img-wrap">
+                <img id="qvImage" src="" alt="">
+            </div>
+            <div class="modal-details">
+                <span class="product-category" id="qvCategory"></span>
+                <h2 id="qvTitle"></h2>
+                <div class="modal-rating-stock">
+                    <span class="product-rating">★ 4.8 (120+ reviews)</span>
+                    <span class="stock-label" id="qvStock"></span>
+                </div>
+                <strong class="modal-price" id="qvPrice"></strong>
+                <p class="modal-description" id="qvDescription"></p>
+
+                <form method="POST" id="qvForm" action="">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-primary modal-add-btn" id="qvAddBtn">Add to Shopping Cart</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -9,8 +9,12 @@ env/
 *.log
 staticfiles/
 local_settings.py
+# Local database & backups
 db.sqlite3
 db.sqlite3-journal
+*.sqlite3
+shopease_backup.json
+backups/
 .vscode/
 .idea/
 .DS_Store

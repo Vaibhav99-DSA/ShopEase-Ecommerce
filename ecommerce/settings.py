@@ -158,6 +158,11 @@ X_FRAME_OPTIONS = "DENY"
 # DEFAULT PRIMARY KEY
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
+# AUTHENTICATION
+LOGIN_URL = "login"
+LOGIN_REDIRECT_URL = "home"
+LOGOUT_REDIRECT_URL = "home"
+
 # LOGGING (Surface errors to Render console logs in production)
 LOGGING = {
     "version": 1,

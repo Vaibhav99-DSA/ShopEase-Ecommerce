@@ -67,6 +67,25 @@
             <span>Cart</span>
             <span class="cart-count-badge">{% if request.session.cart %}{{ request.session.cart|length }}{% else %}0{% endif %}</span>
         </a>
+
+        <div class="auth-nav-group">
+            {% if user.is_authenticated %}
+                <span class="auth-user-pill" title="Signed in as {{ user.username }}">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" stroke-linecap="round"/>
+                    </svg>
+                    <span>{{ user.username }}</span>
+                </span>
+                <form method="post" action="{% url 'logout' %}" class="auth-logout-form">
+                    {% csrf_token %}
+                    <button type="submit" class="auth-nav-btn auth-logout-btn">Logout</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}" class="auth-nav-link">Login</a>
+                <a href="{% url 'register' %}" class="auth-nav-btn">Register</a>
+            {% endif %}
+        </div>
     </div>
 </header>
 

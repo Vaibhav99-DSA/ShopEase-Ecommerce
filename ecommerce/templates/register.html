@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Account | ShopEase{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="auth-shell">
+        <div class="auth-aside">
+            <span class="auth-eyebrow">JOIN SHOPEASE</span>
+            <h1>Create your personal shopping account.</h1>
+            <p class="auth-aside-copy">
+                Join thousands of shoppers enjoying curated electronics, modern fashion, and everyday home essentials.
+            </p>
+            <ul class="auth-highlights">
+                <li>
+                    <span class="auth-check" aria-hidden="true">✓</span>
+                    <span>Quick, secure account setup in under a minute</span>
+                </li>
+                <li>
+                    <span class="auth-check" aria-hidden="true">✓</span>
+                    <span>Strong password protection &amp; encrypted storage</span>
+                </li>
+                <li>
+                    <span class="auth-check" aria-hidden="true">✓</span>
+                    <span>7-day easy returns &amp; 100% authentic quality</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="auth-card">
+            <div class="auth-card-header">
+                <h2>Register</h2>
+                <p>Fill in your details to get started.</p>
+            </div>
+
+            {% if form.non_field_errors %}
+            <div class="auth-alert auth-alert-error" role="alert">
+                {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <form method="post" action="{% url 'register' %}" class="auth-form" novalidate>
+                {% csrf_token %}
+
+                <div class="auth-field {% if form.full_name.errors %}has-error{% endif %}">
+                    <label for="{{ form.full_name.id_for_label }}">{{ form.full_name.label }}</label>
+                    {{ form.full_name }}
+                    {% for error in form.full_name.errors %}
+                        <span class="field-error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+
+                <div class="auth-field {% if form.username.errors %}has-error{% endif %}">
+                    <label for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+                    {{ form.username }}
+                    {% for error in form.username.errors %}
+                        <span class="field-error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+
+                <div class="auth-field {% if form.email.errors %}has-error{% endif %}">
+                    <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+                    {{ form.email }}
+                    {% for error in form.email.errors %}
+                        <span class="field-error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+
+                <div class="auth-field {% if form.password.errors %}has-error{% endif %}">
+                    <label for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+                    {{ form.password }}
+                    <span class="field-hint">Use at least 8 characters with letters and numbers; avoid common passwords.</span>
+                    {% for error in form.password.errors %}
+                        <span class="field-error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+
+                <div class="auth-field {% if form.confirm_password.errors %}has-error{% endif %}">
+                    <label for="{{ form.confirm_password.id_for_label }}">{{ form.confirm_password.label }}</label>
+                    {{ form.confirm_password }}
+                    {% for error in form.confirm_password.errors %}
+                        <span class="field-error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+
+                <button type="submit" class="auth-submit-btn">Create Account</button>
+            </form>
+
+            <div class="auth-card-footer">
+                <p>Already have an account? <a href="{% url 'login' %}">Sign in</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

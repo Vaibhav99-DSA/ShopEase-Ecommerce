@@ -206,6 +206,13 @@ img {
     gap: 12px;
 }
 
+.nav-tools {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
 .search-box {
     position: relative;
     display: flex;
@@ -2055,8 +2062,10 @@ img {
 
 @media (max-width: 720px) {
     .nav-actions {
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         justify-content: flex-end;
+        min-width: 0;
+        max-width: 100%;
     }
 
     .auth-section {
@@ -2070,5 +2079,90 @@ img {
     .auth-aside,
     .auth-card {
         padding: 26px 20px;
+    }
+}
+
+/* Logo and auth share the top row; search, wishlist, and cart stay beneath. */
+@media (max-width: 768px) {
+    .navbar {
+        display: grid;
+        grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+        grid-template-areas:
+            "logo auth"
+            "tools tools"
+            "links links";
+        align-items: center;
+        column-gap: 12px;
+        row-gap: 12px;
+        padding: 12px 4%;
+    }
+
+    .brand-logo {
+        grid-area: logo;
+        justify-self: start;
+    }
+
+    .nav-links {
+        grid-area: links;
+        order: 0;
+        width: auto;
+        min-width: 0;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: nowrap;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+    }
+
+    .nav-links a {
+        white-space: nowrap;
+    }
+
+    .nav-actions {
+        display: contents;
+    }
+
+    .nav-tools {
+        grid-area: tools;
+        width: 100%;
+        min-width: 0;
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+    }
+
+    .auth-nav-group {
+        grid-area: auth;
+        justify-self: end;
+        min-width: 0;
+        max-width: 100%;
+        flex-wrap: nowrap;
+    }
+
+    .auth-user-pill {
+        min-width: 0;
+        max-width: min(160px, 34vw);
+    }
+
+    .auth-nav-link,
+    .auth-nav-btn {
+        flex-shrink: 0;
+    }
+
+    .search-box {
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: 240px;
+    }
+
+    .search-box input,
+    .search-box input:focus {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .nav-icon-btn,
+    .cart-link {
+        flex-shrink: 0;
     }
 }

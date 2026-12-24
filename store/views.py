@@ -4,14 +4,44 @@ from django.contrib import messages
 from django.contrib.auth import login, logout
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
+from django.db.models import Avg, Count
+from decimal import Decimal
+
 from .forms import RegisterForm, LoginForm
 from .models import Product
-from decimal import Decimal
 
 
 def home(request):
     products = Product.objects.all().order_by('-created_at')
     return render(request, 'home.html', {'products': products})
+
+
+def product_detail(request, product_id):
+    product = get_object_or_404(
+        Product.objects.select_related('seller').prefetch_related(
+            'specifications',
+            'reviews'
+        ),
+        id=product_id
+    )
+
+    real_reviews = product.reviews.filter(is_sample=False)
+
+    rating_data = real_reviews.aggregate(
+        average_rating=Avg('rating'),
+        total_reviews=Count('id')
+    )
+
+    sample_reviews = product.reviews.filter(is_sample=True)
+
+    return render(request, 'product_detail.html', {
+        'product': product,
+        'specifications': product.specifications.all(),
+        'reviews': real_reviews,
+        'sample_reviews': sample_reviews,
+        'average_rating': rating_data['average_rating'],
+        'total_reviews': rating_data['total_reviews'],
+    })
 
 
 def register_view(request):
@@ -28,7 +58,10 @@ def register_view(request):
                 f"Welcome to ShopEase, {user.username}! Your account has been created."
             )
             return redirect('home')
-        messages.error(request, "Please correct the errors below to create your account.")
+        messages.error(
+            request,
+            "Please correct the errors below to create your account."
+        )
     else:
         form = RegisterForm()
 
@@ -47,25 +80,35 @@ def login_view(request):
             user = form.get_user()
             login(request, user)
             messages.success(request, f"Welcome back, {user.username}!")
+
             if next_url and url_has_allowed_host_and_scheme(
                 next_url,
                 allowed_hosts={request.get_host()},
                 require_https=request.is_secure(),
             ):
                 return redirect(next_url)
+
             return redirect('home')
+
         messages.error(request, "Invalid credentials. Please try again.")
     else:
         form = LoginForm(request=request)
 
-    return render(request, 'login.html', {'form': form, 'next': next_url})
+    return render(request, 'login.html', {
+        'form': form,
+        'next': next_url
+    })
 
 
 @require_POST
 def logout_view(request):
     if request.user.is_authenticated:
         logout(request)
-        messages.success(request, "You have been logged out successfully.")
+        messages.success(
+            request,
+            "You have been logged out successfully."
+        )
+
     return redirect('home')
 
 

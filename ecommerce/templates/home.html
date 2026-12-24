@@ -1,3 +1,4 @@
+
 {% extends 'base.html' %}
 {% load static %}
 
@@ -44,8 +45,8 @@
             </div>
             <div class="stat-divider"></div>
             <div class="stat-item">
-                <strong>4.9 ★</strong>
-                <span>Customer Rating</span>
+                <strong>Details</strong>
+                <span>Product Information</span>
             </div>
             <div class="stat-divider"></div>
             <div class="stat-item">
@@ -255,7 +256,8 @@
                  data-stock="{{ product.stock }}"
                  data-description="{{ product.description|escapejs }}"
                  data-image="{% if product.image %}{{ product.image.url }}{% endif %}"
-                 data-add-url="{% url 'add_to_cart' product.id %}">
+                 data-add-url="{% url 'add_to_cart' product.id %}"
+                 data-detail-url="{% url 'product_detail' product.id %}">
 
             <div class="product-image">
                 {% if product.image %}
@@ -280,7 +282,6 @@
             <div class="product-info">
                 <div class="product-meta-row">
                     <span class="product-category">{{ product.get_category_display }}</span>
-                    <span class="product-rating">★ 4.8</span>
                 </div>
 
                 <h3 class="product-title-trigger">{{ product.name }}</h3>
@@ -305,6 +306,10 @@
                         </button>
                     </form>
                 </div>
+
+                <a href="{% url 'product_detail' product.id %}" class="view-details-link">
+                    View Product Details →
+                </a>
             </div>
         </article>
         {% empty %}
@@ -353,11 +358,15 @@
                 <span class="product-category" id="qvCategory"></span>
                 <h2 id="qvTitle"></h2>
                 <div class="modal-rating-stock">
-                    <span class="product-rating">★ 4.8 (120+ reviews)</span>
+                    <span class="product-rating">Product information</span>
                     <span class="stock-label" id="qvStock"></span>
                 </div>
                 <strong class="modal-price" id="qvPrice"></strong>
                 <p class="modal-description" id="qvDescription"></p>
+
+                <a href="#" id="qvDetailsLink" class="view-details-link">
+                    View Full Product Details →
+                </a>
 
                 <form method="POST" id="qvForm" action="">
                     {% csrf_token %}

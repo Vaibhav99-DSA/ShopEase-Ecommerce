@@ -42,6 +42,7 @@
     </nav>
 
     <div class="nav-actions">
+        <div class="nav-tools">
         {% block nav_search %}
         <a href="{% url 'home' %}#products" class="nav-icon-btn" aria-label="Browse Products" title="Browse Products">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -67,6 +68,7 @@
             <span>Cart</span>
             <span class="cart-count-badge">{% if request.session.cart %}{{ request.session.cart|length }}{% else %}0{% endif %}</span>
         </a>
+        </div>
 
         <div class="auth-nav-group">
             {% if user.is_authenticated %}

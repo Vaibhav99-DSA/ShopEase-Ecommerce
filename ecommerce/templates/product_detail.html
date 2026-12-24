@@ -1,0 +1,173 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="product-detail-page">
+
+    <a href="{% url 'home' %}" class="detail-back-link">
+        &larr; Back to Shop
+    </a>
+
+    <div class="detail-main">
+
+        <div class="detail-image-box">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <div class="detail-no-image">No image available</div>
+            {% endif %}
+        </div>
+
+        <div class="detail-info">
+            <span class="detail-category">
+                {{ product.get_category_display }}
+            </span>
+
+            <h1>{{ product.name }}</h1>
+
+            <div class="detail-rating">
+                {% if total_reviews %}
+                    <span class="rating-stars">★</span>
+                    <strong>{{ average_rating|floatformat:1 }}/5</strong>
+                    <span>({{ total_reviews }} reviews)</span>
+                {% else %}
+                    <span>No customer ratings yet</span>
+                {% endif %}
+            </div>
+
+            <div class="detail-price">
+                ₹{{ product.price }}
+            </div>
+
+            <p class="detail-stock {% if product.stock == 0 %}out-of-stock{% endif %}">
+                {% if product.stock > 0 %}
+                    <span class="stock-dot"></span>
+                    In Stock ({{ product.stock }} available)
+                {% else %}
+                    Out of Stock
+                {% endif %}
+            </p>
+
+            <div class="detail-description">
+                <h3>Product Description</h3>
+                <p>{{ product.description|linebreaksbr }}</p>
+            </div>
+
+            <form method="POST" action="{% url 'add_to_cart' product.id %}">
+                {% csrf_token %}
+                <button
+                    type="submit"
+                    class="detail-add-btn"
+                    {% if product.stock == 0 %}disabled{% endif %}
+                >
+                    {% if product.stock > 0 %}
+                        Add to Cart
+                    {% else %}
+                        Currently Unavailable
+                    {% endif %}
+                </button>
+            </form>
+
+            <div class="detail-seller">
+                <h3>Seller Information</h3>
+
+                {% if product.seller %}
+                    <h4>{{ product.seller.name }}</h4>
+
+                    {% if product.seller.description %}
+                        <p>{{ product.seller.description }}</p>
+                    {% endif %}
+
+                    {% if product.seller.location %}
+                        <p><strong>Location:</strong> {{ product.seller.location }}</p>
+                    {% endif %}
+
+                    {% if product.seller.contact_email %}
+                        <p><strong>Email:</strong> {{ product.seller.contact_email }}</p>
+                    {% endif %}
+                {% else %}
+                    <p>Seller information has not been provided yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <section class="detail-specifications">
+        <h2>Product Specifications</h2>
+
+        {% if specifications %}
+            <div class="specification-table">
+                {% for spec in specifications %}
+                    <div class="specification-row">
+                        <span>{{ spec.name }}</span>
+                        <strong>{{ spec.value }}</strong>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="detail-empty-message">
+                Specifications have not been added yet.
+            </p>
+        {% endif %}
+    </section>
+
+    <section class="detail-reviews">
+        <h2>Customer Reviews</h2>
+
+        {% if reviews %}
+            {% for review in reviews %}
+                <article class="review-card">
+                    <div class="review-heading">
+                        <strong>{{ review.reviewer_name }}</strong>
+                        <span class="review-stars">
+                            {% for star in "12345" %}
+                                {% if forloop.counter <= review.rating %}
+                                    ★
+                                {% else %}
+                                    ☆
+                                {% endif %}
+                            {% endfor %}
+                        </span>
+                    </div>
+
+                    <h4>{{ review.title }}</h4>
+                    <p>{{ review.comment }}</p>
+                    <small>{{ review.created_at|date:"d M Y" }}</small>
+                </article>
+            {% endfor %}
+        {% else %}
+            <p class="detail-empty-message">
+                No verified customer reviews yet. Be the first to share your experience.
+            </p>
+        {% endif %}
+
+        {% if sample_reviews %}
+            <div class="sample-review-notice">
+                <strong>Demo reviews</strong>
+                <p>The following reviews are sample content for demonstration, not verified customer feedback.</p>
+
+                {% for review in sample_reviews %}
+                    <article class="review-card sample-review-card">
+                        <div class="review-heading">
+                            <strong>{{ review.reviewer_name }}</strong>
+                            <span class="review-stars">
+                                {% for star in "12345" %}
+                                    {% if forloop.counter <= review.rating %}
+                                        ★
+                                    {% else %}
+                                        ☆
+                                    {% endif %}
+                                {% endfor %}
+                            </span>
+                        </div>
+                        <h4>{{ review.title }}</h4>
+                        <p>{{ review.comment }}</p>
+                    </article>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </section>
+
+</div>
+{% endblock %}

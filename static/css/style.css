@@ -2166,3 +2166,357 @@ img {
         flex-shrink: 0;
     }
 }
+
+
+/* =========================================
+   PRODUCT DETAIL PAGE
+========================================= */
+
+.product-detail-page {
+    max-width: 1200px;
+    margin: 35px auto 70px;
+    padding: 0 22px;
+    color: #263238;
+}
+
+.detail-back-link {
+    display: inline-block;
+    color: #087E83;
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 25px;
+    transition: color 0.2s ease;
+}
+
+.detail-back-link:hover {
+    color: #065f63;
+}
+
+.detail-main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: start;
+    background: #FFFFFF;
+    padding: 32px;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+}
+
+.detail-image-box {
+    background: #F6F1E8;
+    border-radius: 15px;
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.detail-image-box img {
+    width: 100%;
+    height: 420px;
+    object-fit: contain;
+    padding: 18px;
+    transition: transform 0.3s ease;
+}
+
+.detail-image-box img:hover {
+    transform: scale(1.04);
+}
+
+.detail-no-image {
+    color: #777;
+    padding: 40px;
+}
+
+.detail-category {
+    display: inline-block;
+    background: #E5F3F1;
+    color: #087E83;
+    padding: 7px 13px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.detail-info h1 {
+    font-size: clamp(25px, 3vw, 34px);
+    line-height: 1.3;
+    margin: 0 0 14px;
+    color: #222;
+}
+
+.detail-rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.rating-stars,
+.review-stars {
+    color: #E5A000;
+}
+
+.detail-price {
+    font-size: 32px;
+    font-weight: 800;
+    color: #087E83;
+    margin-bottom: 15px;
+}
+
+.detail-stock {
+    color: #17834A;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+.stock-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #17834A;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+.detail-stock.out-of-stock {
+    color: #D64545;
+}
+
+.detail-description {
+    border-top: 1px solid #eee;
+    padding-top: 18px;
+    margin-top: 18px;
+}
+
+.detail-description h3,
+.detail-seller h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+    color: #263238;
+}
+
+.detail-description p,
+.detail-seller p {
+    color: #666;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.detail-add-btn {
+    width: 100%;
+    border: none;
+    border-radius: 9px;
+    padding: 15px 20px;
+    margin: 20px 0;
+    background: #087E83;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.detail-add-btn:hover:not(:disabled) {
+    background: #06666A;
+    transform: translateY(-2px);
+}
+
+.detail-add-btn:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+}
+
+.detail-seller {
+    background: #F6F1E8;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 10px;
+}
+
+.detail-seller h4 {
+    color: #087E83;
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+/* Specifications */
+
+.detail-specifications,
+.detail-reviews {
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 30px;
+    margin-top: 28px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.04);
+}
+
+.detail-specifications h2,
+.detail-reviews h2 {
+    font-size: 23px;
+    margin: 0 0 22px;
+    color: #263238;
+}
+
+.specification-table {
+    border: 1px solid #eee;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.specification-row {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 15px;
+    padding: 15px 18px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+.specification-row:last-child {
+    border-bottom: none;
+}
+
+.specification-row:nth-child(odd) {
+    background: #FAF8F3;
+}
+
+.specification-row span {
+    color: #777;
+}
+
+.specification-row strong {
+    color: #333;
+}
+
+/* Reviews */
+
+.review-card {
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.review-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.review-heading strong {
+    color: #263238;
+}
+
+.review-stars {
+    letter-spacing: 2px;
+}
+
+.review-card h4 {
+    margin: 8px 0;
+    color: #087E83;
+}
+
+.review-card p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.review-card small {
+    color: #999;
+}
+
+.detail-empty-message {
+    color: #888;
+    font-size: 14px;
+    padding: 15px 0;
+}
+
+.sample-review-notice {
+    background: #FFF8E8;
+    border: 1px solid #F0DCA8;
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 20px;
+}
+
+.sample-review-notice > strong {
+    color: #916300;
+}
+
+.sample-review-notice > p {
+    color: #806D46;
+    font-size: 13px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .product-detail-page {
+        margin-top: 20px;
+        padding: 0 14px;
+    }
+
+    .detail-main {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 18px;
+    }
+
+    .detail-image-box {
+        min-height: 280px;
+    }
+
+    .detail-image-box img {
+        height: 280px;
+    }
+
+    .detail-price {
+        font-size: 28px;
+    }
+
+    .detail-specifications,
+    .detail-reviews {
+        padding: 20px 16px;
+    }
+
+    .specification-row {
+        grid-template-columns: 1fr 1fr;
+        padding: 13px;
+    }
+}
+
+@media (max-width: 420px) {
+    .review-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+.view-details-link {
+    display: block;
+    text-align: center;
+    margin-top: 12px;
+    padding: 10px;
+    color: #087E83;
+    background: #E5F3F1;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.view-details-link:hover {
+    background: #087E83;
+    color: #FFFFFF;
+}
